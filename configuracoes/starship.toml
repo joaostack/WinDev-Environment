@@ -1,34 +1,115 @@
 "$schema" = "https://starship.rs/config-schema.json"
+
+# NEON HAZE / PYTHON PROTOCOL
+# A compact two-line prompt for PowerShell and Windows Terminal.
+# Contextual modules only: no custom commands or network checks.
 add_newline = true
+palette = "neon_haze"
+command_timeout = 1000
 
 format = """
-$directory\
+[╭─](dimmed slate)[ NEON ](bold amber)$directory\
 $git_branch\
 $git_status\
+$python\
+$golang\
+$dotnet\
+$rust\
+$nodejs\
 $cmd_duration\
+$status\
+$time\
 $line_break\
-$character"""
+[╰─](dimmed slate)$character"""
+
+[palettes.neon_haze]
+ink = "#10131E"
+surface = "#252C3C"
+slate = "#77839B"
+text = "#E1E6F0"
+cyan = "#76C6D1"
+amber = "#FFB86C"
+violet = "#D69ACB"
+green = "#A8DFB0"
+red = "#FF757F"
 
 [directory]
-style = "bg:#3b4252 fg:#eceff4"
-format = "[](fg:#3b4252)[ $path ]($style)[](fg:#3b4252) "
+style = "bold fg:cyan bg:surface"
+format = '[](fg:surface)[ $path$read_only ]($style)[](fg:surface) '
 truncation_length = 3
-truncate_to_repo = true
+truncate_to_repo = false
+truncation_symbol = "…/"
+read_only = " 󰌾"
 
 [git_branch]
-symbol = ""
-style = "bg:#5e81ac fg:#eceff4"
-format = "[](fg:#5e81ac)[ $symbol $branch ]($style)[](fg:#5e81ac) "
+symbol = " "
+style = "bold fg:ink bg:violet"
+format = '[](fg:violet)[ $symbol$branch ]($style)[](fg:violet) '
+truncation_length = 24
+truncation_symbol = "…"
 
 [git_status]
-style = "bg:#bf616a fg:#eceff4"
-format = "[](fg:#bf616a)[ $all_status$ahead_behind ]($style)[](fg:#bf616a) "
+style = "fg:amber"
+format = '([$all_status$ahead_behind]($style) )'
+conflicted = "=${count}"
+ahead = "↑${count}"
+behind = "↓${count}"
+diverged = "↑${ahead_count}↓${behind_count}"
+untracked = "?${count}"
+stashed = "≡${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "−${count}"
+
+[python]
+symbol = "󰌠 "
+style = "bold fg:ink bg:amber"
+format = '[](fg:amber)[ $symbol($version )(\($virtualenv\) )]($style)[](fg:amber) '
+version_format = "v${raw}"
+detect_extensions = ["py", "ipynb"]
+detect_files = ["pyproject.toml", "requirements.txt", "Pipfile", "uv.lock", "poetry.lock", ".python-version", "setup.py", "setup.cfg"]
+detect_folders = [".venv", "venv"]
+python_binary = ["python", "python3"]
+
+[golang]
+symbol = " "
+style = "fg:cyan"
+format = '[$symbol($version )]($style)'
+
+[dotnet]
+symbol = ".NET "
+style = "fg:violet"
+format = '[$symbol($version )]($style)'
+
+[rust]
+symbol = "󱘗 "
+style = "fg:amber"
+format = '[$symbol($version )]($style)'
+
+[nodejs]
+symbol = " "
+style = "fg:green"
+format = '[$symbol($version )]($style)'
 
 [cmd_duration]
 min_time = 1000
-style = "bg:#d08770 fg:#2e3440"
-format = "[](fg:#d08770)[  $duration ]($style)[](fg:#d08770) "
+style = "fg:slate"
+format = '[ $duration]($style) '
+
+[status]
+disabled = false
+symbol = "✗ "
+style = "bold fg:red"
+format = '[$symbol$status]($style) '
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:slate"
+format = '[ $time]($style) '
 
 [character]
-success_symbol = "[❯](bold green)"
+success_symbol = "[❯](bold amber)"
 error_symbol = "[❯](bold red)"
+vicmd_symbol = "[❮](bold cyan)"
