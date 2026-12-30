@@ -1,14 +1,14 @@
 "$schema" = "https://starship.rs/config-schema.json"
 
-# NEON HAZE / PYTHON PROTOCOL
+# Developer prompt — PowerShell and Windows Terminal
 # A compact two-line prompt for PowerShell and Windows Terminal.
 # Contextual modules only: no custom commands or network checks.
 add_newline = true
-palette = "neon_haze"
+palette = "developer"
 command_timeout = 1000
 
 format = """
-[╭─](dimmed slate)[ NEON ](bold amber)$directory\
+[╭─](dimmed slate) $directory\
 $git_branch\
 $git_status\
 $python\
@@ -22,11 +22,8 @@ $time\
 $line_break\
 [╰─](dimmed slate)$character"""
 
-[palettes.neon_haze]
-ink = "#10131E"
-surface = "#252C3C"
+[palettes.developer]
 slate = "#77839B"
-text = "#E1E6F0"
 cyan = "#76C6D1"
 amber = "#FFB86C"
 violet = "#D69ACB"
@@ -34,8 +31,8 @@ green = "#A8DFB0"
 red = "#FF757F"
 
 [directory]
-style = "bold fg:cyan bg:surface"
-format = '[](fg:surface)[ $path$read_only ]($style)[](fg:surface) '
+style = "bold fg:cyan"
+format = '[ $path$read_only]($style)  '
 truncation_length = 3
 truncate_to_repo = false
 truncation_symbol = "…/"
@@ -43,8 +40,8 @@ read_only = " 󰌾"
 
 [git_branch]
 symbol = " "
-style = "bold fg:ink bg:violet"
-format = '[](fg:violet)[ $symbol$branch ]($style)[](fg:violet) '
+style = "fg:violet"
+format = '[$symbol$branch]($style) '
 truncation_length = 24
 truncation_symbol = "…"
 
@@ -64,8 +61,8 @@ deleted = "−${count}"
 
 [python]
 symbol = "󰌠 "
-style = "bold fg:ink bg:amber"
-format = '[](fg:amber)[ $symbol($version )(\($virtualenv\) )]($style)[](fg:amber) '
+style = "bold fg:amber"
+format = '[$symbol($version )(\($virtualenv\) )]($style) '
 version_format = "v${raw}"
 detect_extensions = ["py", "ipynb"]
 detect_files = ["pyproject.toml", "requirements.txt", "Pipfile", "uv.lock", "poetry.lock", ".python-version", "setup.py", "setup.cfg"]
@@ -110,6 +107,6 @@ style = "fg:slate"
 format = '[ $time]($style) '
 
 [character]
-success_symbol = "[❯](bold amber)"
+success_symbol = "[❯](bold cyan)"
 error_symbol = "[❯](bold red)"
 vimcmd_symbol = "[❮](bold cyan)"
