@@ -112,4 +112,4 @@ format = '[ $time]($style) '
 [character]
 success_symbol = "[❯](bold amber)"
 error_symbol = "[❯](bold red)"
-vicmd_symbol = "[❮](bold cyan)"
+vimcmd_symbol = "[❮](bold cyan)"
